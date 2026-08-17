@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — MCT | Daffodil International University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sprocket-rail left" id="railL"></div>
+<div class="sprocket-rail right" id="railR"></div>
+
+<header class="site">
+  <div class="nav-strip">
+    <a href="index.html" class="brand">
+      <span class="mark">MCT</span>
+      <span class="name"><b>MCT</b><span>Daffodil International University</span></span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="courses.html">Courses</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="success.html">Success Stories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="news.html">News & Events</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-ghost">Contact</a>
+      <a href="https://admission.daffodilvarsity.edu.bd/" target="_blank" rel="noopener" class="btn btn-primary">Apply Now</a>
+      <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="wrap">
+      <div class="crumb mono">Get In Touch</div>
+      <h1>Let's get you on set.</h1>
+      <p>Reach the Department of Multimedia & Creative Technology directly, or send a message using the form below.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="contact-grid reveal">
+        <div>
+          <div class="info-block">
+            <div class="k">@</div>
+            <div><h4>Department Email</h4><a href="mailto:mctoffice@daffodilvarsity.edu.bd">mctoffice@daffodilvarsity.edu.bd</a></div>
+          </div>
+          <div class="info-block">
+            <div class="k">☎</div>
+            <div><h4>Phone</h4><p>9138234-5 · 9136694 · 9116774</p></div>
+          </div>
+          <div class="info-block">
+            <div class="k">⌖</div>
+            <div><h4>Address</h4><p>Daffodil Smart City (DSC), Birulia, Savar, Dhaka-1216, Bangladesh</p></div>
+          </div>
+
+          <!-- GOOGLE MAP EMBED -->
+          <div class="map-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=Daffodil%20Smart%20City%2C%20Birulia%2C%20Savar%2C%20Dhaka&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              title="Daffodil International University — Daffodil Smart City, Birulia, Savar location map"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM with client-side validation -->
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-success" id="formSuccess">Thanks — your email client should now open with the message ready to send.</div>
+          <div class="field">
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" name="fname" placeholder="Your name" required>
+            <span class="error">Please enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" name="femail" placeholder="you@example.com" required>
+            <span class="error">Please enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="ftrack">Subject</label>
+            <select id="ftrack" name="ftrack">
+              <option>General Inquiry</option>
+              <option>3D Animation & VFX Engineering</option>
+              <option>Visual Arts & Communication</option>
+              <option>Game Design & Development</option>
+              <option>Film & Media</option>
+              <option>Admission & Fees</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fmsg">Message</label>
+            <textarea id="fmsg" name="fmsg" placeholder="Tell us what you'd like to know" required></textarea>
+            <span class="error">Please write a short message.</span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message →</button>
+          <span class="form-note">This form validates your input, then opens your email client with the message drafted to the department office.</span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:16px;">
+          <span class="mark">MCT</span>
+          <span class="name"><b>MCT</b><span>Daffodil International University</span></span>
+        </div>
+        <p style="color:var(--muted); font-size:14px; max-width:38ch;">The only department in Bangladesh offering a full Bachelor's degree in Multimedia.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About the Department</a></li>
+          <li><a href="courses.html">Course Catalog</a></li>
+          <li><a href="faculty.html">Faculty Members</a></li>
+          <li><a href="success.html">Success Stories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="gallery.html">Student Gallery</a></li>
+          <li><a href="news.html">News & Events</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:mctoffice@daffodilvarsity.edu.bd">mctoffice@daffodilvarsity.edu.bd</a></li>
+          <li><a href="https://daffodilvarsity.edu.bd" target="_blank" rel="noopener">DIU Home ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Department of Multimedia & Creative Technology, Daffodil International University</span>
+      <span>Faculty of Science & Information Technology</span>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="js/script.js" defer></script>
+</body>
+</html>

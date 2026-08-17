@@ -1,0 +1,389 @@
+/* =========================================================
+   MCT DEPARTMENT WEBSITE — MAIN STYLESHEET
+   Department of Multimedia & Creative Technology, DIU
+   Structure of this file:
+     1. Reset & base
+     2. Design tokens (colors, shadows)
+     3. Layout helpers
+     4. Header / navigation
+     5. Buttons & form controls
+     6. Hero (home) + page banner (inner pages)
+     7. Section shells & reveal animation
+     8. Component: pipeline / process steps
+     9. Component: specialization / course cards
+     10. Component: fee table
+     11. Component: gallery / contact-sheet
+     12. Component: faculty cards + search
+     13. Component: testimonials
+     14. Component: news cards
+     15. Component: stats / facilities
+     16. Contact page (map + form)
+     17. Footer
+     18. Responsive breakpoints
+   ========================================================= */
+
+/* ---------- 1. Reset & base ---------- */
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+button{ font-family:inherit; }
+
+/* ---------- 2. Design tokens ---------- */
+:root{
+  --bg:#faf5ea;
+  --bg-alt:#f2ead6;
+  --panel:#ffffff;
+  --ink:#1a1509;
+  --muted:#7a6d59;
+  --line: rgba(26,21,9,.13);
+  --line-strong: rgba(26,21,9,.22);
+
+  --orange:#ff5a1f;
+  --violet:#7c5cff;
+  --green:#0fb37e;
+  --pink:#ff3d7f;
+
+  --shadow: 0 24px 50px -22px rgba(26,21,9,.28);
+  --shadow-sm: 0 10px 24px -14px rgba(26,21,9,.22);
+}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter', sans-serif;
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  background-image: radial-gradient(circle, rgba(26,21,9,.08) 1px, transparent 1.2px);
+  background-size:16px 16px;
+  background-position:-4px -4px;
+}
+.mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:.04em; }
+h1,h2,h3,h4{ font-family:'Bebas Neue', sans-serif; font-weight:400; letter-spacing:.01em; line-height:.96; }
+
+/* ---------- 3. Layout helpers ---------- */
+.wrap{ max-width:1240px; margin:0 auto; padding:0 32px; }
+@media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+/* decorative film-sprocket rail, both sides of the viewport */
+.sprocket-rail{
+  position:fixed; top:0; bottom:0; width:22px; z-index:60;
+  background:repeating-linear-gradient(var(--bg-alt), var(--bg-alt) 8px, transparent 8px, transparent 9px);
+  display:flex; flex-direction:column; align-items:center; padding:14px 0; gap:14px; overflow:hidden;
+}
+.sprocket-rail.left{ left:0; border-right:1px solid var(--line); }
+.sprocket-rail.right{ right:0; border-left:1px solid var(--line); }
+.sprocket-rail .hole{ width:9px; height:12px; border-radius:3px; background:var(--panel); border:1px solid var(--line-strong); flex-shrink:0; }
+@media (max-width:900px){ .sprocket-rail{ display:none; } }
+
+/* ---------- 4. Header / navigation ---------- */
+header.site{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  background:rgba(250,245,234,.92); border-bottom:1px solid var(--line); backdrop-filter:blur(8px);
+}
+.nav-strip{ display:flex; align-items:center; justify-content:space-between; padding:14px 32px 14px 54px; }
+@media (max-width:900px){ .nav-strip{ padding:14px 20px; } }
+
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand .mark{
+  width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+  font-family:'Bebas Neue'; font-size:15px; flex-shrink:0;
+  background:linear-gradient(135deg, var(--orange), var(--pink) 50%, var(--violet));
+  color:#fff; box-shadow:var(--shadow-sm); transform:rotate(-4deg);
+}
+.brand .name{ display:flex; flex-direction:column; line-height:1.1; }
+.brand .name b{ font-family:'Bebas Neue'; font-size:20px; letter-spacing:.06em; }
+.brand .name span{ font-size:9.5px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; }
+
+nav.links{ display:flex; align-items:center; gap:24px; }
+nav.links a{ font-size:12.5px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); position:relative; padding:4px 0; transition:color .2s; }
+nav.links a:hover, nav.links a.active{ color:var(--ink); }
+nav.links a.active::after{ content:""; position:absolute; left:0; right:0; bottom:-6px; height:3px; border-radius:2px; background:linear-gradient(90deg, var(--orange), var(--pink)); }
+
+.nav-cta{ display:flex; align-items:center; gap:16px; }
+.burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+.burger span{ width:22px; height:2px; background:var(--ink); }
+@media (max-width:960px){
+  nav.links{
+    position:fixed; top:63px; left:0; right:0; background:var(--bg); flex-direction:column; align-items:flex-start;
+    padding:22px 24px; border-bottom:1px solid var(--line); gap:16px; transform:translateY(-130%); transition:transform .3s;
+  }
+  nav.links.open{ transform:translateY(0); }
+  .nav-cta .btn-ghost{ display:none; }
+  .burger{ display:flex; }
+}
+
+/* ---------- 5. Buttons & form controls ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
+  font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase;
+  padding:12px 22px; border-radius:30px; transition:transform .18s, box-shadow .18s, background .2s;
+}
+.btn-primary{ background:var(--ink); color:#fff; font-weight:600; }
+.btn-primary:hover{ transform:translateY(-2px) rotate(-1deg); box-shadow:var(--shadow); }
+.btn-ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--line-strong); }
+.btn-ghost:hover{ border-color:var(--ink); transform:translateY(-2px); }
+.btn:focus-visible{ outline:2px solid var(--violet); outline-offset:3px; }
+
+.search-bar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:34px; }
+.search-bar input[type="search"]{
+  flex:1 1 260px; background:var(--panel); border:1.5px solid var(--line); border-radius:30px;
+  padding:12px 18px; font-family:'Inter'; font-size:14.5px; color:var(--ink);
+}
+.search-bar input[type="search"]:focus{ outline:none; border-color:var(--orange); }
+.filter-chip{
+  border:1.5px solid var(--line-strong); background:var(--panel); color:var(--muted); border-radius:20px;
+  padding:8px 16px; font-size:12.5px; letter-spacing:.03em; cursor:pointer; transition:all .2s; font-family:'Inter'; font-weight:600;
+}
+.filter-chip.active, .filter-chip:hover{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* ---------- 6. Hero (home) + page banner (inner pages) ---------- */
+.hero{ position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:150px 0 60px; overflow:hidden; }
+.blob{ position:absolute; border-radius:50%; filter:blur(70px); opacity:.5; z-index:0; }
+.blob.b1{ width:420px; height:420px; background:var(--orange); top:-120px; right:-80px; }
+.blob.b2{ width:360px; height:360px; background:var(--violet); bottom:-140px; left:-100px; opacity:.35; }
+.blob.b3{ width:260px; height:260px; background:var(--green); top:40%; right:20%; opacity:.25; }
+.hero .wrap{ position:relative; z-index:1; }
+
+.slate{ display:inline-flex; align-items:center; gap:10px; padding:7px 16px; border:1.5px solid var(--line-strong); border-radius:30px; margin-bottom:26px; background:var(--panel); box-shadow:var(--shadow-sm); }
+.slate .dot{ width:7px; height:7px; border-radius:50%; background:var(--orange); animation:pulse 1.8s infinite; }
+@keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+.slate span{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+
+.hero h1{ font-size:clamp(42px,7.6vw,104px); color:var(--ink); max-width:16ch; opacity:0; transform:translateY(26px); animation:clapIn .9s .15s cubic-bezier(.2,.8,.2,1) forwards; }
+.hero h1 em{ font-style:normal; background:linear-gradient(90deg, var(--orange), var(--pink) 60%, var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+@keyframes clapIn{ to{opacity:1; transform:translateY(0);} }
+.hero .sub{ max-width:660px; font-size:18px; color:var(--muted); margin:26px 0 38px; opacity:0; animation:fadeUp .8s .5s ease forwards; }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+.hero .cta-row{ display:flex; gap:16px; flex-wrap:wrap; opacity:0; animation:fadeUp .8s .68s ease forwards; }
+
+/* hero slideshow — rotating background photography representing dept activities */
+.hero-slides{ position:absolute; inset:0; z-index:0; }
+.hero-slides .slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.4s ease; }
+.hero-slides .slide.active{ opacity:1; }
+.hero-slides .slide img{ width:100%; height:100%; object-fit:cover; }
+.hero-slides::after{ content:""; position:absolute; inset:0; background:linear-gradient(100deg, var(--bg) 32%, rgba(250,245,234,.55) 62%, rgba(250,245,234,.15)); }
+.hero-slides .dots{ position:absolute; bottom:26px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:2; }
+.hero-slides .dots span{ width:7px; height:7px; border-radius:50%; background:rgba(26,21,9,.25); transition:background .3s, width .3s; }
+.hero-slides .dots span.active{ background:var(--orange); width:20px; border-radius:5px; }
+
+.timecode-bar{ margin-top:64px; display:flex; overflow-x:auto; background:var(--panel); border-radius:14px; border:1.5px solid var(--line); box-shadow:var(--shadow-sm); position:relative; z-index:1; }
+.timecode-bar .cell{ flex:1 1 0; min-width:130px; padding:20px 22px; border-right:1px solid var(--line); }
+.timecode-bar .cell:last-child{ border-right:none; }
+.timecode-bar .cell:nth-child(1){ color:var(--orange); } .timecode-bar .cell:nth-child(2){ color:var(--violet); }
+.timecode-bar .cell:nth-child(3){ color:var(--green); } .timecode-bar .cell:nth-child(4){ color:var(--pink); }
+.timecode-bar .cell b{ font-family:'Bebas Neue'; font-size:34px; display:block; }
+.timecode-bar .cell span{ font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+
+/* smaller banner used on every inner page (About, Faculty, Courses, etc.) */
+.page-banner{ position:relative; padding:150px 0 70px; overflow:hidden; }
+.page-banner .wrap{ position:relative; z-index:1; }
+.page-banner h1{ font-size:clamp(38px,6.5vw,80px); color:var(--ink); }
+.page-banner p{ max-width:640px; color:var(--muted); font-size:16.5px; margin-top:16px; }
+.crumb{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--orange); margin-bottom:14px; }
+
+/* ---------- 7. Section shells & reveal animation ---------- */
+section{ padding:110px 0; position:relative; }
+@media (max-width:640px){ section{ padding:76px 0; } }
+.eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:18px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); }
+.eyebrow::before{ content:""; width:26px; height:2px; border-radius:2px; background:var(--orange); }
+.sec-head{ max-width:760px; margin-bottom:56px; }
+.sec-head h2{ font-size:clamp(32px,5vw,56px); color:var(--ink); }
+.sec-head p{ color:var(--muted); font-size:16.5px; margin-top:16px; max-width:58ch; }
+.reveal{ opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+.alt-bg{ background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+
+/* ---------- 8. Pipeline / process steps ---------- */
+.pipeline-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.stage{ background:var(--panel); border:1.5px solid var(--line); border-radius:16px; padding:38px 32px; position:relative; box-shadow:var(--shadow-sm); transition:transform .25s; }
+.stage:hover{ transform:translateY(-6px); }
+.stage:nth-child(1){ border-top:5px solid var(--orange); } .stage:nth-child(2){ border-top:5px solid var(--violet); } .stage:nth-child(3){ border-top:5px solid var(--green); }
+.stage .tag{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:.1em; }
+.stage h3{ font-size:28px; color:var(--ink); margin:14px 0 12px; }
+.stage p{ color:var(--muted); font-size:14.5px; }
+@media (max-width:820px){ .pipeline-grid{ grid-template-columns:1fr; } }
+
+/* ---------- 9. Specialization / course cards ---------- */
+.spec-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px; }
+@media (max-width:760px){ .spec-grid{ grid-template-columns:1fr; } }
+.spec-card{ border:1.5px solid var(--line); border-radius:18px; overflow:hidden; background:var(--panel); transition:transform .3s, box-shadow .3s; position:relative; }
+.spec-card:hover{ transform:translateY(-8px) rotate(-.3deg); box-shadow:var(--shadow); }
+.spec-media{ position:relative; aspect-ratio:16/10; overflow:hidden; }
+.spec-media img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+.spec-card:hover .spec-media img{ transform:scale(1.06); }
+.spec-media::after{ content:""; position:absolute; inset:0; mix-blend-mode:multiply; opacity:.55; }
+.spec-card.c-orange .spec-media::after{ background:linear-gradient(160deg, var(--orange), transparent 70%); }
+.spec-card.c-violet .spec-media::after{ background:linear-gradient(160deg, var(--violet), transparent 70%); }
+.spec-card.c-green .spec-media::after{ background:linear-gradient(160deg, var(--green), transparent 70%); }
+.spec-card.c-pink .spec-media::after{ background:linear-gradient(160deg, var(--pink), transparent 70%); }
+.spec-media .roll{ position:absolute; top:14px; left:14px; z-index:2; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.1em; color:#fff; background:rgba(0,0,0,.35); padding:5px 10px; border-radius:20px; backdrop-filter:blur(3px); }
+.spec-body{ padding:26px 28px 30px; }
+.spec-body h3{ font-size:28px; color:var(--ink); margin-bottom:10px; }
+.spec-body p{ color:var(--muted); font-size:14.5px; margin-bottom:20px; }
+.tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+.tag-row span{ font-size:11px; padding:5px 12px; border-radius:20px; color:var(--ink); letter-spacing:.02em; border:1px solid var(--line); }
+.c-orange .tag-row span{ background:rgba(255,90,31,.1); border-color:rgba(255,90,31,.3); }
+.c-violet .tag-row span{ background:rgba(124,92,255,.1); border-color:rgba(124,92,255,.3); }
+.c-green .tag-row span{ background:rgba(15,179,126,.1); border-color:rgba(15,179,126,.3); }
+.c-pink .tag-row span{ background:rgba(255,61,127,.1); border-color:rgba(255,61,127,.3); }
+
+/* course catalog table (Courses page) */
+.course-group{ margin-bottom:44px; }
+.course-group h3{ font-size:24px; color:var(--ink); margin-bottom:4px; }
+.course-group .credit-total{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); margin-bottom:16px; display:block; }
+.course-table{ width:100%; border-collapse:collapse; background:var(--panel); border:1.5px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow-sm); }
+.course-table th, .course-table td{ padding:14px 16px; text-align:left; font-size:13.5px; border-bottom:1px solid var(--line); vertical-align:top; }
+.course-table th{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); background:var(--bg-alt); }
+.course-table td.code{ font-family:'IBM Plex Mono', monospace; color:var(--orange); font-weight:600; white-space:nowrap; }
+.course-table td.credit{ text-align:center; font-weight:700; white-space:nowrap; }
+.course-table tr:last-child td{ border-bottom:none; }
+.course-table tr.hidden-row{ display:none; }
+
+/* ---------- 10. Fee table ---------- */
+.fees-wrap{ display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:start; }
+@media (max-width:900px){ .fees-wrap{ grid-template-columns:1fr; } }
+.fee-table{ width:100%; border-collapse:collapse; background:var(--panel); border:1.5px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); }
+.fee-table th, .fee-table td{ padding:16px 18px; text-align:left; font-size:14px; border-bottom:1px solid var(--line); }
+.fee-table th{ font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); background:var(--bg-alt); }
+.fee-table td b{ font-family:'Inter'; font-weight:700; color:var(--ink); }
+.fee-table tr:last-child td{ border-bottom:none; }
+.fee-table tr.total td{ background:rgba(255,90,31,.06); }
+.fee-note{ margin-top:16px; font-size:13px; color:var(--muted); }
+.perk-card{ background:var(--panel); border:1.5px solid var(--line); border-radius:16px; padding:26px; box-shadow:var(--shadow-sm); margin-bottom:18px; }
+.perk-card h4{ font-family:'Inter'; font-weight:700; font-size:16px; color:var(--ink); margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+.perk-card h4 .chip{ width:8px; height:8px; border-radius:50%; background:var(--green); }
+.perk-card p{ font-size:14px; color:var(--muted); }
+
+/* ---------- 11. Gallery / contact-sheet ---------- */
+.contact-sheet{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+@media (max-width:900px){ .contact-sheet{ grid-template-columns:repeat(2,1fr); } }
+.frame{ position:relative; overflow:hidden; cursor:pointer; border-radius:14px; border:1.5px solid var(--line); box-shadow:var(--shadow-sm); background:var(--panel); transition:transform .3s, box-shadow .3s; }
+.frame:nth-child(3n+1){ transform:rotate(-1deg); } .frame:nth-child(3n+2){ transform:rotate(.8deg); } .frame:nth-child(3n){ transform:rotate(-.5deg); }
+.frame:hover{ transform:rotate(0deg) scale(1.03); box-shadow:var(--shadow); z-index:2; }
+.frame .ph{ aspect-ratio:4/3; overflow:hidden; }
+.frame img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+.frame:hover img{ transform:scale(1.08); }
+.frame .cap{ padding:14px 16px 18px; }
+.frame .cap .kind{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--orange); text-transform:uppercase; letter-spacing:.08em; }
+.frame .cap h4{ font-family:'Inter'; font-weight:700; font-size:15px; color:var(--ink); margin:6px 0 4px; }
+.frame .cap p{ font-size:12.5px; color:var(--muted); }
+
+/* ---------- 12. Faculty cards + search ---------- */
+.head-card{ display:flex; gap:24px; align-items:center; background:var(--panel); border:1.5px solid var(--line); border-radius:18px; padding:26px; box-shadow:var(--shadow-sm); margin-bottom:40px; flex-wrap:wrap; }
+.head-card img{ width:96px; height:96px; border-radius:50%; object-fit:cover; border:3px solid var(--orange); flex-shrink:0; }
+.head-card h3{ font-size:26px; color:var(--ink); }
+.head-card .role{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--orange); letter-spacing:.06em; text-transform:uppercase; margin:4px 0 8px; }
+.head-card p{ font-size:14px; color:var(--muted); max-width:56ch; }
+
+.fac-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+@media (max-width:980px){ .fac-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:700px){ .fac-grid{ grid-template-columns:repeat(2,1fr); } }
+.fac-card{ background:var(--panel); border:1.5px solid var(--line); border-radius:16px; overflow:hidden; text-align:center; transition:transform .25s, box-shadow .25s; box-shadow:var(--shadow-sm); }
+.fac-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+.fac-card .ph{ aspect-ratio:1/1; overflow:hidden; background:var(--bg-alt); }
+.fac-card .ph img{ width:100%; height:100%; object-fit:cover; }
+.fac-card .fi{ padding:14px 12px 18px; }
+.fac-card .fi h4{ font-family:'Inter'; font-weight:700; font-size:13.5px; color:var(--ink); line-height:1.3; }
+.fac-card .fi .desig{ display:block; font-size:11px; color:var(--orange); margin-top:5px; font-weight:600; letter-spacing:.02em; }
+.fac-card .fi .qual{ display:block; font-size:10.5px; color:var(--muted); margin-top:3px; }
+.fac-card .fi .mail{ display:block; font-size:10px; color:var(--muted); margin-top:6px; word-break:break-all; }
+.fac-card.hidden-card{ display:none; }
+
+/* ---------- 13. Testimonials ---------- */
+.testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+@media (max-width:900px){ .testi-grid{ grid-template-columns:1fr; } }
+.testi-card{ background:var(--panel); border:1.5px solid var(--line); border-radius:16px; padding:28px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:16px; }
+.testi-card .stars{ color:var(--yellow, #ffb703); font-size:14px; letter-spacing:2px; }
+.testi-card p.quote{ font-size:14.5px; color:var(--ink); line-height:1.6; }
+.testi-card .who{ display:flex; align-items:center; gap:12px; margin-top:auto; }
+.testi-card .who img{ width:42px; height:42px; border-radius:50%; object-fit:cover; }
+.testi-card .who b{ font-family:'Inter'; font-size:13.5px; display:block; }
+.testi-card .who span{ font-size:11.5px; color:var(--muted); }
+
+/* achievement / success story cards */
+.story-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+@media (max-width:820px){ .story-grid{ grid-template-columns:1fr; } }
+.story-card{ display:flex; gap:20px; background:var(--panel); border:1.5px solid var(--line); border-radius:16px; padding:24px; box-shadow:var(--shadow-sm); }
+.story-card .ph{ width:100px; height:100px; border-radius:12px; overflow:hidden; flex-shrink:0; }
+.story-card .ph img{ width:100%; height:100%; object-fit:cover; }
+.story-card h4{ font-family:'Inter'; font-weight:700; font-size:16px; color:var(--ink); margin-bottom:4px; }
+.story-card .role{ font-size:11.5px; color:var(--orange); font-family:'IBM Plex Mono', monospace; letter-spacing:.04em; margin-bottom:8px; display:block; }
+.story-card p{ font-size:13.5px; color:var(--muted); }
+
+/* ---------- 14. News cards ---------- */
+.news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+@media (max-width:900px){ .news-grid{ grid-template-columns:1fr; } }
+.news-card{ border:1.5px solid var(--line); border-radius:16px; padding:28px; background:var(--panel); box-shadow:var(--shadow-sm); transition:transform .25s; }
+.news-card:hover{ transform:translateY(-6px); }
+.news-card:nth-child(1){ border-top:4px solid var(--orange); } .news-card:nth-child(2){ border-top:4px solid var(--violet); } .news-card:nth-child(3){ border-top:4px solid var(--green); }
+.news-card .kind{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; }
+.news-card h3{ font-family:'Inter'; font-weight:700; font-size:18px; color:var(--ink); margin:12px 0 10px; }
+.news-card p{ font-size:14px; color:var(--muted); }
+.news-card .date{ margin-top:16px; display:block; font-size:12px; color:var(--muted); font-family:'IBM Plex Mono', monospace; }
+
+/* ---------- 15. Stats / facilities ---------- */
+.fac-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media (max-width:820px){ .fac-list{ grid-template-columns:1fr; } }
+.facility-card{ background:var(--panel); border:1.5px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); }
+.facility-card .ph{ aspect-ratio:16/10; overflow:hidden; }
+.facility-card .ph img{ width:100%; height:100%; object-fit:cover; }
+.facility-card .body{ padding:20px 22px; }
+.facility-card h4{ font-family:'Inter'; font-weight:700; font-size:16px; color:var(--ink); margin-bottom:6px; }
+.facility-card p{ font-size:13.5px; color:var(--muted); }
+
+/* ---------- 16. Contact page (map + form) ---------- */
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+@media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+.info-block{ display:flex; gap:14px; margin-bottom:24px; }
+.info-block .k{ width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; font-size:15px; }
+.info-block:nth-child(1) .k{ background:var(--orange); } .info-block:nth-child(2) .k{ background:var(--violet); } .info-block:nth-child(3) .k{ background:var(--green); }
+.info-block h4{ font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:5px; }
+.info-block p, .info-block a{ font-size:15px; color:var(--ink); }
+form.contact-form{ display:flex; flex-direction:column; gap:16px; background:var(--panel); padding:26px; border-radius:18px; border:1.5px solid var(--line); box-shadow:var(--shadow-sm); }
+.field{ display:flex; flex-direction:column; gap:8px; }
+.field label{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.field input, .field select, .field textarea{ background:var(--bg); border:1.5px solid var(--line); color:var(--ink); padding:13px 14px; border-radius:10px; font-family:'Inter'; font-size:14.5px; }
+.field textarea{ resize:vertical; min-height:110px; }
+.field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--orange); }
+.field .error{ font-size:12px; color:var(--pink); display:none; }
+.field.invalid input, .field.invalid textarea{ border-color:var(--pink); }
+.field.invalid .error{ display:block; }
+.form-note{ font-size:12px; color:var(--muted); margin-top:4px; }
+.form-success{ display:none; background:rgba(15,179,126,.12); border:1.5px solid var(--green); color:#0a7a54; padding:14px 16px; border-radius:10px; font-size:13.5px; }
+.form-success.show{ display:block; }
+.map-wrap{ border-radius:18px; overflow:hidden; border:1.5px solid var(--line); box-shadow:var(--shadow-sm); margin-bottom:24px; }
+.map-wrap iframe{ width:100%; height:320px; border:0; display:block; }
+
+/* ---------- 17. Footer ---------- */
+footer{ border-top:1px solid var(--line); padding:64px 0 30px; background:var(--panel); }
+.foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom:44px; border-bottom:1px solid var(--line); }
+@media (max-width:900px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:520px){ .foot-grid{ grid-template-columns:1fr; } }
+.foot-grid h4{ font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink); margin-bottom:16px; }
+.foot-grid ul li{ margin-bottom:10px; }
+.foot-grid ul a{ color:var(--muted); font-size:14px; transition:color .2s; }
+.foot-grid ul a:hover{ color:var(--orange); }
+.foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; flex-wrap:wrap; gap:12px; }
+.foot-bottom span{ font-size:12px; color:var(--muted); font-family:'IBM Plex Mono', monospace; }
+
+::selection{ background:var(--orange); color:#fff; }
+.scroll-top{
+  position:fixed; bottom:26px; right:26px; z-index:55; width:46px; height:46px; border-radius:50%;
+  background:var(--ink); border:none; color:#fff; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; box-shadow:var(--shadow-sm);
+}
+.scroll-top.show{ opacity:1; pointer-events:auto; }
+.scroll-top:hover{ transform:translateY(-4px); }
+
+/* ---------- 18. Misc responsive tweaks ---------- */
+@media (max-width:760px){
+  .foot-grid{ grid-template-columns:1fr 1fr; }
+  .contact-sheet{ grid-template-columns:repeat(2,1fr); }
+}
